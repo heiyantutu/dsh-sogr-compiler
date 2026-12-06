@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {
   apply,
   inject,
+  Config,
+  DefaultConfig,
   ContextCompiler,
   SemanticObjectGraph,
   computePrefixCacheHit,
@@ -144,9 +146,19 @@ test('4. Prefix cache stability: sogr-epoch keeps prefix bit-identical between P
   assert.equal(epochPgr.messages[5].content, bigA2);
 });
 
-test('5. Cordis plugin integration: apply(ctx) wires hooks, tools, and cleanup effect', async () => {
+test('5. Cordis plugin integration: Standard Schema Config, defineTool shape, hooks, and cleanup effect', async () => {
   assert.ok(Array.isArray(inject));
   assert.ok(!inject.includes('optional'));
+
+  // Standard Schema v1 validation check (used by Cordis before apply)
+  assert.equal(Config['~standard'].version, 1);
+  assert.equal(typeof Config['~standard'].validate, 'function');
+  const validCfg = Config['~standard'].validate({ triggerTokens: 32000 });
+  assert.equal(validCfg.value.triggerTokens, 32000);
+  assert.equal(validCfg.value.mode, DefaultConfig.mode);
+  const invalidCfg = Config['~standard'].validate({ mode: 'bad-mode' });
+  assert.ok(Array.isArray(invalidCfg.issues) && invalidCfg.issues.length > 0);
+  assert.equal(Config({ repairIntervalK: 8 }).repairIntervalK, 8);
 
   const listeners = new Map();
   const registeredTools = new Map();
@@ -222,23 +234,33 @@ test('5. Cordis plugin integration: apply(ctx) wires hooks, tools, and cleanup e
   assert.match(step.messages[1].content, /SUPERSEDED/);
   assert.equal(step.messages[3].content, fileV2);
 
-  const expandRes = await registeredTools.get('sogr_expand').execute({
+  const expandTool = registeredTools.get('sogr_expand');
+  const statsTool = registeredTools.get('sogr_stats');
+  assert.equal(expandTool.output.schema.type, 'string');
+  assert.equal(typeof expandTool.output.render, 'function');
+
+  const expandRaw = await expandTool.execute({
     id: 'file_1',
     sessionId: 's1',
   });
+  assert.equal(typeof expandRaw, 'string');
+  const expandRes = JSON.parse(expandRaw);
   assert.equal(expandRes.ok, true);
   assert.equal(expandRes.content, fileV1);
+  assert.deepEqual(expandTool.output.render({}, expandRaw), [{ type: 'text', text: expandRaw }]);
 
-  const statsRes = await registeredTools.get('sogr_stats').execute({ sessionId: 's1' });
+  const statsRes = JSON.parse(await statsTool.execute({ sessionId: 's1' }));
   assert.equal(statsRes.totalNodes, 2);
   assert.equal(statsRes.supersededNodes, 1);
 
   // Verify cleanup effect clears state
   for (const cleanup of cleanups) cleanup();
-  const afterCleanup = await registeredTools.get('sogr_expand').execute({
-    id: 'file_1',
-    sessionId: 's1',
-  });
+  const afterCleanup = JSON.parse(
+    await expandTool.execute({
+      id: 'file_1',
+      sessionId: 's1',
+    })
+  );
   assert.equal(afterCleanup.ok, false);
 });
 

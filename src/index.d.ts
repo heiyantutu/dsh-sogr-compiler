@@ -20,7 +20,16 @@ export interface SogrCompilerConfig {
   dependencyProvider?: DependencyProvider | null;
 }
 
-export const Config: SogrCompilerConfig;
+export const DefaultConfig: SogrCompilerConfig;
+
+export const Config: ((raw?: Partial<SogrCompilerConfig>) => SogrCompilerConfig) & {
+  '~standard': {
+    version: 1;
+    vendor: string;
+    validate: (raw?: unknown) => { value: SogrCompilerConfig } | { issues: Array<{ message: string; path?: string[] }> };
+  };
+  validate: (raw?: Partial<SogrCompilerConfig>) => SogrCompilerConfig;
+};
 
 export function apply(ctx: any, userConfig?: Partial<SogrCompilerConfig>): void;
 
