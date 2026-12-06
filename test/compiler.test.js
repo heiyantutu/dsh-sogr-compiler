@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   apply,
+  inject,
   ContextCompiler,
   SemanticObjectGraph,
   computePrefixCacheHit,
@@ -144,14 +145,22 @@ test('4. Prefix cache stability: sogr-epoch keeps prefix bit-identical between P
 });
 
 test('5. Cordis plugin integration: apply(ctx) wires hooks, tools, and cleanup effect', async () => {
+  assert.ok(Array.isArray(inject));
+  assert.ok(!inject.includes('optional'));
+
   const listeners = new Map();
   const registeredTools = new Map();
   const cleanups = [];
+  let injectCalledWith = null;
 
   const mockCtx = {
     on(event, handler) {
       if (!listeners.has(event)) listeners.set(event, []);
       listeners.get(event).push(handler);
+    },
+    inject(deps, cb) {
+      injectCalledWith = deps;
+      cb(mockCtx);
     },
     tools: {
       register(def) {
@@ -164,6 +173,8 @@ test('5. Cordis plugin integration: apply(ctx) wires hooks, tools, and cleanup e
   };
 
   apply(mockCtx, { mode: 'sogr-epoch', triggerTokens: 0, repairIntervalK: 1, keepRecentTurns: 2 });
+
+  assert.deepEqual(injectCalledWith, ['tools']);
 
   assert.ok(listeners.has('tools/post-execute'));
   assert.ok(listeners.has('agent/pre-step'));

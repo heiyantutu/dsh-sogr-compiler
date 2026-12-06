@@ -1,8 +1,6 @@
 export const name: 'sogr-context-compiler';
 
-export const inject: {
-  optional: string[];
-};
+export const inject: string[];
 
 export interface DependencyProvider {
   getDependencies?: (filePath: string) => string[];

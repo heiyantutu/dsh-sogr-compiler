@@ -4,9 +4,7 @@ import { computePrefixCacheHit, estimateMessagesTokens, estimateTokens } from '.
 
 export const name = 'sogr-context-compiler';
 
-export const inject = {
-  optional: ['tools', 'sessions', 'logger'],
-};
+export const inject = [];
 
 export const Config = {
   mode: 'sogr-epoch',
@@ -125,9 +123,10 @@ export function apply(ctx, userConfig = {}) {
     return step;
   });
 
-  // 3. Register reversible expansion & inspection tools
-  if (config.registerTools && ctx.tools && typeof ctx.tools.register === 'function') {
-    ctx.tools.register({
+  // 3. Register reversible expansion & inspection tools reactively when `tools` mounts
+  function registerSogrTools(targetCtx) {
+    if (!targetCtx?.tools || typeof targetCtx.tools.register !== 'function') return;
+    targetCtx.tools.register({
       name: 'sogr_expand',
       description:
         'Losslessly retrieve the full content (or a specific symbol / line range) of a Semantic Object Graph node by its ID (e.g. "file_1" or "cmd_2").',
@@ -157,7 +156,7 @@ export function apply(ctx, userConfig = {}) {
       },
     });
 
-    ctx.tools.register({
+    targetCtx.tools.register({
       name: 'sogr_stats',
       description:
         'Inspect current Semantic Object Graph statistics and cumulative token / prefix-cache savings.',
@@ -179,6 +178,14 @@ export function apply(ctx, userConfig = {}) {
         };
       },
     });
+  }
+
+  if (config.registerTools) {
+    if (typeof ctx.inject === 'function') {
+      ctx.inject(['tools'], (subCtx) => registerSogrTools(subCtx));
+    } else {
+      registerSogrTools(ctx);
+    }
   }
 
   // 4. Register reversible cleanup effect for Cordis hot-reload/unload
