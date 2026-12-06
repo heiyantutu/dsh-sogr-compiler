@@ -31,13 +31,17 @@ tools.register     ──▶ sogr_expand(id, symbol?, startLine?, endLine?) / so
 ### 方式 A：直接从 GitHub 安装
 
 ```bash
+# 桌面客户端 (desktop profile)
+dsh plugin --profile desktop add "github:heiyantutu/dsh-sogr-compiler"
+
+# 或 Web 端 (web profile)
 dsh plugin --profile web add "github:heiyantutu/dsh-sogr-compiler"
 ```
 
 ### 方式 B：从本地目录软链安装（开发调试）
 
 ```bash
-dsh plugin --profile web add link:D:/GitHub/sogr/dsh-sogr-compiler
+dsh plugin --profile desktop add "link:<path-to-dsh-sogr-compiler>"
 ```
 
 安装后**重启** `dsh web`（或桌面端进程）使配置生效，并验证插件已挂载：

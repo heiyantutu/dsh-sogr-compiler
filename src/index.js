@@ -16,7 +16,7 @@ export const name = 'sogr-context-compiler';
 
 export const inject = [];
 
-export const DefaultConfig = {
+export const DEFAULT_CONFIG = {
   mode: 'sogr-epoch',
   triggerTokens: 48000,
   outlineThresholdLines: 120,
@@ -34,7 +34,7 @@ function validateConfig(raw) {
     return { issues: [{ message: 'Config must be an object' }] };
   }
   const input = raw || {};
-  const mode = input.mode ?? DefaultConfig.mode;
+  const mode = input.mode ?? DEFAULT_CONFIG.mode;
   if (mode !== 'raw' && mode !== 'sogr-epoch') {
     return { issues: [{ message: `Invalid mode "${mode}", expected "raw" or "sogr-epoch"`, path: ['mode'] }] };
   }
@@ -48,38 +48,18 @@ function validateConfig(raw) {
   return {
     value: {
       mode,
-      triggerTokens: num(input.triggerTokens, DefaultConfig.triggerTokens, 0),
-      outlineThresholdLines: num(input.outlineThresholdLines, DefaultConfig.outlineThresholdLines, 1),
-      repairIntervalK: num(input.repairIntervalK, DefaultConfig.repairIntervalK, 1),
-      staleThreshold: num(input.staleThreshold, DefaultConfig.staleThreshold, 0),
-      keepRecentTurns: num(input.keepRecentTurns, DefaultConfig.keepRecentTurns, 0),
-      maxCommandSummaryLines: num(input.maxCommandSummaryLines, DefaultConfig.maxCommandSummaryLines, 1),
-      cacheHitCostRatio: num(input.cacheHitCostRatio, DefaultConfig.cacheHitCostRatio, 0),
-      registerTools: input.registerTools === undefined ? DefaultConfig.registerTools : Boolean(input.registerTools),
-      dependencyProvider: input.dependencyProvider ?? DefaultConfig.dependencyProvider,
+      triggerTokens: num(input.triggerTokens, DEFAULT_CONFIG.triggerTokens, 0),
+      outlineThresholdLines: num(input.outlineThresholdLines, DEFAULT_CONFIG.outlineThresholdLines, 1),
+      repairIntervalK: num(input.repairIntervalK, DEFAULT_CONFIG.repairIntervalK, 1),
+      staleThreshold: num(input.staleThreshold, DEFAULT_CONFIG.staleThreshold, 0),
+      keepRecentTurns: num(input.keepRecentTurns, DEFAULT_CONFIG.keepRecentTurns, 0),
+      maxCommandSummaryLines: num(input.maxCommandSummaryLines, DEFAULT_CONFIG.maxCommandSummaryLines, 1),
+      cacheHitCostRatio: num(input.cacheHitCostRatio, DEFAULT_CONFIG.cacheHitCostRatio, 0),
+      registerTools: input.registerTools === undefined ? DEFAULT_CONFIG.registerTools : Boolean(input.registerTools),
+      dependencyProvider: input.dependencyProvider ?? DEFAULT_CONFIG.dependencyProvider,
     },
   };
 }
-
-/**
- * Standard Schema v1 + callable Config validator required by Cordis.
- * @param {any} [raw]
- */
-export function Config(raw) {
-  const res = validateConfig(raw);
-  if (res.issues) {
-    throw new TypeError(res.issues[0].message);
-  }
-  return res.value;
-}
-
-Config['~standard'] = {
-  version: 1,
-  vendor: 'dsh-sogr-compiler',
-  validate: validateConfig,
-};
-
-Config.validate = (raw) => Config(raw);
 
 /**
  * Cordis / DeepSeek Harness (`dsh`) plugin entry point.
@@ -87,11 +67,11 @@ Config.validate = (raw) => Config(raw);
  * `sogr_expand` and `sogr_stats` tools when `tools` mounts.
  *
  * @param {any} ctx Cordis context
- * @param {Partial<typeof DefaultConfig>} [userConfig]
+ * @param {Partial<typeof DEFAULT_CONFIG>} [userConfig]
  */
 export function apply(ctx, userConfig = {}) {
   const parsed = validateConfig(userConfig);
-  const config = parsed.value || { ...DefaultConfig };
+  const config = parsed.value || { ...DEFAULT_CONFIG };
   /** @type {Map<string, ContextCompiler>} */
   const compilers = new Map();
   /** @type {Map<string, { turn: number, prevMessages: any[], totalRaw: number, totalCompiled: number, totalCacheHit: number }>} */

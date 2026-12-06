@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import * as plugin from '../src/index.js';
 import {
   apply,
   inject,
-  Config,
-  DefaultConfig,
+  DEFAULT_CONFIG,
   ContextCompiler,
   SemanticObjectGraph,
   computePrefixCacheHit,
@@ -146,19 +146,11 @@ test('4. Prefix cache stability: sogr-epoch keeps prefix bit-identical between P
   assert.equal(epochPgr.messages[5].content, bigA2);
 });
 
-test('5. Cordis plugin integration: Standard Schema Config, defineTool shape, hooks, and cleanup effect', async () => {
+test('5. Cordis plugin integration: DEFAULT_CONFIG (no Config export), defineTool shape, hooks, and cleanup effect', async () => {
   assert.ok(Array.isArray(inject));
   assert.ok(!inject.includes('optional'));
-
-  // Standard Schema v1 validation check (used by Cordis before apply)
-  assert.equal(Config['~standard'].version, 1);
-  assert.equal(typeof Config['~standard'].validate, 'function');
-  const validCfg = Config['~standard'].validate({ triggerTokens: 32000 });
-  assert.equal(validCfg.value.triggerTokens, 32000);
-  assert.equal(validCfg.value.mode, DefaultConfig.mode);
-  const invalidCfg = Config['~standard'].validate({ mode: 'bad-mode' });
-  assert.ok(Array.isArray(invalidCfg.issues) && invalidCfg.issues.length > 0);
-  assert.equal(Config({ repairIntervalK: 8 }).repairIntervalK, 8);
+  assert.ok(!('Config' in plugin), 'Must not export Config so Cordis skips Standard Schema validation');
+  assert.equal(DEFAULT_CONFIG.mode, 'sogr-epoch');
 
   const listeners = new Map();
   const registeredTools = new Map();

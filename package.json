@@ -1,6 +1,6 @@
 {
   "name": "dsh-sogr-compiler",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SOGR Agent Context Compiler plugin for DeepSeek Harness (Cordis) — incremental Semantic Object Graph context compilation with prefix-cache preservation.",
   "type": "module",
   "main": "./src/index.js",
