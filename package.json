@@ -1,0 +1,39 @@
+{
+  "name": "dsh-sogr-compiler",
+  "version": "0.1.0",
+  "description": "SOGR Agent Context Compiler plugin for DeepSeek Harness (Cordis) — incremental Semantic Object Graph context compilation with prefix-cache preservation.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "context-compiler",
+    "sogr"
+  ],
+  "author": "Zeping Tu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/heiyantutu/dsh-sogr-compiler.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/compiler.test.js",
+    "bench": "node benchmark/run.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

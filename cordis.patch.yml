@@ -1,0 +1,15 @@
+# Cordis profile patch for DeepSeek Harness (dsh)
+# Place or merge into your profile's cordis.patch.yml (e.g. ~/.dsh/profiles/web/cordis.patch.yml)
+- insert:
+    - id: sogr-context-compiler
+      name: dsh-sogr-compiler
+      config:
+        mode: sogr-epoch
+        triggerTokens: 48000
+        outlineThresholdLines: 120
+        repairIntervalK: 12
+        staleThreshold: 0.4
+        keepRecentTurns: 3
+        maxCommandSummaryLines: 12
+        cacheHitCostRatio: 0.1
+        registerTools: true
