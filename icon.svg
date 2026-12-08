@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SOGR Semantic Object Graph">
+  <defs>
+    <linearGradient id="sogr-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f8cff"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <!-- typed dependency edges -->
+  <g stroke="url(#sogr-stroke)" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.85">
+    <path d="M20 22 L32 32"/>
+    <path d="M44 22 L32 32"/>
+    <path d="M32 32 L32 46"/>
+    <path d="M20 22 L44 22"/>
+  </g>
+  <!-- semantic object nodes -->
+  <g fill="#e2e8f0">
+    <circle cx="20" cy="22" r="5"/>
+    <circle cx="44" cy="22" r="5"/>
+    <circle cx="32" cy="46" r="5"/>
+  </g>
+  <!-- the active root node -->
+  <circle cx="32" cy="32" r="7" fill="url(#sogr-stroke)"/>
+  <circle cx="32" cy="32" r="3" fill="#0f172a"/>
+</svg>

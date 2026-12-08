@@ -21,13 +21,13 @@
         "activeEditRetention": "2/2",
         "latestCmdRetained": true,
         "graphStats": {
-          "totalNodes": 19,
-          "totalEdges": 50,
+          "totalNodes": 14,
+          "totalEdges": 29,
           "activeNodes": 9,
-          "supersededNodes": 9,
+          "supersededNodes": 4,
           "compactedNodes": 1,
-          "rawNodeTokens": 52233,
-          "compactNodeTokens": 28162
+          "rawNodeTokens": 32906,
+          "compactNodeTokens": 27908
         },
         "effectiveSaved010Pct": 0,
         "effectiveSaved025Pct": 0
@@ -50,13 +50,13 @@
         "activeEditRetention": "1/2",
         "latestCmdRetained": true,
         "graphStats": {
-          "totalNodes": 19,
-          "totalEdges": 50,
+          "totalNodes": 14,
+          "totalEdges": 29,
           "activeNodes": 9,
-          "supersededNodes": 9,
+          "supersededNodes": 4,
           "compactedNodes": 1,
-          "rawNodeTokens": 52233,
-          "compactNodeTokens": 28162
+          "rawNodeTokens": 32906,
+          "compactNodeTokens": 27908
         },
         "effectiveSaved010Pct": -66.82648822852728,
         "effectiveSaved025Pct": 5.376894715280622
@@ -79,13 +79,13 @@
         "activeEditRetention": "2/2",
         "latestCmdRetained": true,
         "graphStats": {
-          "totalNodes": 19,
-          "totalEdges": 50,
+          "totalNodes": 14,
+          "totalEdges": 29,
           "activeNodes": 9,
-          "supersededNodes": 9,
+          "supersededNodes": 4,
           "compactedNodes": 1,
-          "rawNodeTokens": 52233,
-          "compactNodeTokens": 28162
+          "rawNodeTokens": 32906,
+          "compactNodeTokens": 27908
         },
         "effectiveSaved010Pct": 54.99442380814388,
         "effectiveSaved025Pct": 58.11386824291371
@@ -114,13 +114,13 @@
         "activeEditRetention": "3/3",
         "latestCmdRetained": true,
         "graphStats": {
-          "totalNodes": 29,
-          "totalEdges": 103,
+          "totalNodes": 23,
+          "totalEdges": 81,
           "activeNodes": 18,
-          "supersededNodes": 10,
-          "compactedNodes": 1,
-          "rawNodeTokens": 88734,
-          "compactNodeTokens": 54246
+          "supersededNodes": 5,
+          "compactedNodes": 0,
+          "rawNodeTokens": 60204,
+          "compactNodeTokens": 53948
         },
         "effectiveSaved010Pct": 0,
         "effectiveSaved025Pct": 0
@@ -143,13 +143,13 @@
         "activeEditRetention": "1/3",
         "latestCmdRetained": true,
         "graphStats": {
-          "totalNodes": 29,
-          "totalEdges": 103,
+          "totalNodes": 23,
+          "totalEdges": 81,
           "activeNodes": 18,
-          "supersededNodes": 10,
-          "compactedNodes": 1,
-          "rawNodeTokens": 88734,
-          "compactNodeTokens": 54246
+          "supersededNodes": 5,
+          "compactedNodes": 0,
+          "rawNodeTokens": 60204,
+          "compactNodeTokens": 53948
         },
         "effectiveSaved010Pct": -55.21023684515478,
         "effectiveSaved025Pct": 17.357554304707268
@@ -157,31 +157,31 @@
       "epoch": {
         "mode": "sogr-epoch",
         "turns": 30,
-        "totalRawTokens": 1441495,
-        "totalCompiledTokens": 491880,
-        "rawSavedPct": 65.70589535375817,
-        "peakRawTokens": 90421,
-        "peakCompiledTokens": 41316,
-        "peakSavedPct": 54.012599897598015,
-        "totalCacheHitTokens": 450477,
-        "cacheHitRatePct": 91.58270309831667,
-        "billedAt010": 86451,
-        "billedAt025": 154022,
+        "totalRawTokens": 1441981,
+        "totalCompiledTokens": 493350,
+        "rawSavedPct": 65.60340626326868,
+        "peakRawTokens": 90583,
+        "peakCompiledTokens": 41724,
+        "peakSavedPct": 53.55846931279358,
+        "totalCacheHitTokens": 451539,
+        "cacheHitRatePct": 91.52508361204013,
+        "billedAt010": 86965,
+        "billedAt025": 154696,
         "recompileCount": 1,
-        "expandCallsCount": 3,
+        "expandCallsCount": 4,
         "activeEditRetention": "3/3",
         "latestCmdRetained": true,
         "graphStats": {
-          "totalNodes": 29,
-          "totalEdges": 103,
+          "totalNodes": 23,
+          "totalEdges": 81,
           "activeNodes": 18,
-          "supersededNodes": 10,
-          "compactedNodes": 1,
-          "rawNodeTokens": 88734,
-          "compactNodeTokens": 54246
+          "supersededNodes": 5,
+          "compactedNodes": 0,
+          "rawNodeTokens": 60204,
+          "compactNodeTokens": 53948
         },
-        "effectiveSaved010Pct": 61.46876086394551,
-        "effectiveSaved025Pct": 63.84646802277817
+        "effectiveSaved010Pct": 61.23967089487712,
+        "effectiveSaved025Pct": 63.688260230692315
       }
     }
   },
@@ -207,13 +207,13 @@
         "activeEditRetention": "7/7",
         "latestCmdRetained": true,
         "graphStats": {
-          "totalNodes": 40,
-          "totalEdges": 152,
+          "totalNodes": 31,
+          "totalEdges": 108,
           "activeNodes": 13,
-          "supersededNodes": 19,
-          "compactedNodes": 8,
-          "rawNodeTokens": 121542,
-          "compactNodeTokens": 41595
+          "supersededNodes": 12,
+          "compactedNodes": 6,
+          "rawNodeTokens": 75391,
+          "compactNodeTokens": 41105
         },
         "effectiveSaved010Pct": 0,
         "effectiveSaved025Pct": 0
@@ -236,13 +236,13 @@
         "activeEditRetention": "3/7",
         "latestCmdRetained": true,
         "graphStats": {
-          "totalNodes": 40,
-          "totalEdges": 152,
+          "totalNodes": 31,
+          "totalEdges": 108,
           "activeNodes": 13,
-          "supersededNodes": 19,
-          "compactedNodes": 8,
-          "rawNodeTokens": 121542,
-          "compactNodeTokens": 41595
+          "supersededNodes": 12,
+          "compactedNodes": 6,
+          "rawNodeTokens": 75391,
+          "compactNodeTokens": 41105
         },
         "effectiveSaved010Pct": -19.165528783017116,
         "effectiveSaved025Pct": 39.752915442461266
@@ -250,31 +250,31 @@
       "epoch": {
         "mode": "sogr-epoch",
         "turns": 40,
-        "totalRawTokens": 2737744,
-        "totalCompiledTokens": 1058231,
-        "rawSavedPct": 61.102356763496246,
-        "peakRawTokens": 124175,
-        "peakCompiledTokens": 51750,
-        "peakSavedPct": 57.98762766078358,
-        "totalCacheHitTokens": 960478,
-        "cacheHitRatePct": 90.76260287215173,
-        "billedAt010": 193801,
-        "billedAt025": 337873,
+        "totalRawTokens": 2738248,
+        "totalCompiledTokens": 1106366,
+        "rawSavedPct": 59.333047362062054,
+        "peakRawTokens": 124247,
+        "peakCompiledTokens": 57611,
+        "peakSavedPct": 53.22947279546673,
+        "totalCacheHitTokens": 1002500,
+        "cacheHitRatePct": 90.61196746827,
+        "billedAt010": 204116,
+        "billedAt025": 354491,
         "recompileCount": 2,
-        "expandCallsCount": 6,
+        "expandCallsCount": 7,
         "activeEditRetention": "7/7",
         "latestCmdRetained": true,
         "graphStats": {
-          "totalNodes": 40,
-          "totalEdges": 152,
+          "totalNodes": 31,
+          "totalEdges": 108,
           "activeNodes": 13,
-          "supersededNodes": 19,
-          "compactedNodes": 8,
-          "rawNodeTokens": 121542,
-          "compactNodeTokens": 41595
+          "supersededNodes": 12,
+          "compactedNodes": 6,
+          "rawNodeTokens": 75391,
+          "compactNodeTokens": 41105
         },
-        "effectiveSaved010Pct": 49.401991013547566,
-        "effectiveSaved025Pct": 56.26862194380089
+        "effectiveSaved010Pct": 46.70892718675999,
+        "effectiveSaved025Pct": 54.11773080855801
       }
     }
   }

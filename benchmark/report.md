@@ -19,7 +19,7 @@ DeepSeek Context Caching pricing model:
 | `obs-masking` | 214,231 | 67.6% | 21,670 | 59.1% | 12.6% | 189,977 | -66.8% | 5.4% | 16 | 1/2 |
 | `sogr-epoch` | 259,054 | 60.8% | 28,105 | 47.0% | 89.1% | 51,251 | 55.0% | 58.1% | 1 | 2/2 |
 
-Graph state (sogr-epoch): 19 nodes (9 superseded, 1 compacted, 9 active), 50 dependency edges, 2 simulated `sogr_expand` calls.
+Graph state (sogr-epoch): 14 nodes (4 superseded, 1 compacted, 9 active), 29 dependency edges, 2 simulated `sogr_expand` calls.
 
 ## Scenario 2: Codebase Exploration & Refactor (30 turns)
 
@@ -27,9 +27,9 @@ Graph state (sogr-epoch): 19 nodes (9 superseded, 1 compacted, 9 active), 50 dep
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `raw` | 1,434,299 | 0.0% | 89,842 | 0.0% | 93.7% | 224,366 | 0.0% | 0.0% | 0 | 3/3 |
 | `obs-masking` | 371,253 | 74.1% | 25,851 | 71.2% | 6.9% | 348,239 | -55.2% | 17.4% | 26 | 1/3 |
-| `sogr-epoch` | 491,880 | 65.7% | 41,316 | 54.0% | 91.6% | 86,451 | 61.5% | 63.8% | 1 | 3/3 |
+| `sogr-epoch` | 493,350 | 65.6% | 41,724 | 53.6% | 91.5% | 86,965 | 61.2% | 63.7% | 1 | 3/3 |
 
-Graph state (sogr-epoch): 29 nodes (10 superseded, 1 compacted, 18 active), 103 dependency edges, 3 simulated `sogr_expand` calls.
+Graph state (sogr-epoch): 23 nodes (5 superseded, 0 compacted, 18 active), 81 dependency edges, 4 simulated `sogr_expand` calls.
 
 ## Scenario 3: Long Multi-Edit Session (40 turns)
 
@@ -37,9 +37,9 @@ Graph state (sogr-epoch): 29 nodes (10 superseded, 1 compacted, 18 active), 103 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `raw` | 2,720,553 | 0.0% | 123,178 | 0.0% | 95.5% | 383,021 | 0.0% | 0.0% | 0 | 7/7 |
 | `obs-masking` | 510,706 | 81.2% | 23,266 | 81.1% | 11.8% | 456,429 | -19.2% | 39.8% | 36 | 3/7 |
-| `sogr-epoch` | 1,058,231 | 61.1% | 51,750 | 58.0% | 90.8% | 193,801 | 49.4% | 56.3% | 2 | 7/7 |
+| `sogr-epoch` | 1,106,366 | 59.3% | 57,611 | 53.2% | 90.6% | 204,116 | 46.7% | 54.1% | 2 | 7/7 |
 
-Graph state (sogr-epoch): 40 nodes (19 superseded, 8 compacted, 13 active), 152 dependency edges, 6 simulated `sogr_expand` calls.
+Graph state (sogr-epoch): 31 nodes (12 superseded, 6 compacted, 13 active), 108 dependency edges, 7 simulated `sogr_expand` calls.
 
 ## Key Takeaways
 

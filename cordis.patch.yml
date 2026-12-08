@@ -1,5 +1,8 @@
-# Cordis profile patch for DeepSeek Harness (dsh)
-# Place or merge into your profile's cordis.patch.yml (e.g. ~/.dsh/profiles/web/cordis.patch.yml)
+# Cordis profile patch for DeepSeek Harness (dsh).
+#
+# This file is the bundle patch shipped inside the package; the profile loader
+# applies it after every bundle layer. Do not also paste it into a profile's
+# `cordis.patch.yml` — installing the package is enough.
 - insert:
     - id: sogr-context-compiler
       name: dsh-sogr-compiler
@@ -12,4 +15,5 @@
         keepRecentTurns: 3
         maxCommandSummaryLines: 12
         cacheHitCostRatio: 0.1
+        ingressTokenBudget: 2000
         registerTools: true

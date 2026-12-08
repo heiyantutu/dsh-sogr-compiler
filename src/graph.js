@@ -258,8 +258,9 @@ export class SemanticObjectGraph {
     const summary = `[sogr:${id} file="${normPath}" v${version} (${kind}, ${lineCount} lines, sha1:${hash})${symbolPreview ? ` symbols=[${symbolPreview}]` : ''} — call sogr_expand(id="${id}") for full text]`;
     const outline = formatFileOutline(id, normPath, version, lineCount, hash, imports, children);
     const outlineTokens = estimateTokens(outline);
+    // Any large body may ship as an outline; the caller decides whether that
+    // ingress is worthwhile, so the flag is not restricted to reads.
     const useOutlineOnIngress =
-      kind === 'read' &&
       lineCount > this.outlineThresholdLines &&
       outlineTokens < tokens * 0.65;
 
